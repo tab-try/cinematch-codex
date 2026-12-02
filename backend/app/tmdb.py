@@ -12,6 +12,7 @@ import sqlite3
 import threading
 import time
 from concurrent.futures import ThreadPoolExecutor
+from contextlib import contextmanager
 from pathlib import Path
 
 import httpx
@@ -46,10 +47,15 @@ class TMDBClient:
         with self._connect() as db:
             db.execute("CREATE TABLE IF NOT EXISTS movie_cache (movie_id INTEGER PRIMARY KEY, fetched_at INTEGER NOT NULL, payload TEXT NOT NULL)")
 
+    @contextmanager
     def _connect(self):
         db = sqlite3.connect(self.cache_path, timeout=10)
         db.execute("PRAGMA busy_timeout=10000")
-        return db
+        try:
+            with db:
+                yield db
+        finally:
+            db.close()
 
     def _cached(self, movie_id: int):
         with self._connect() as db:

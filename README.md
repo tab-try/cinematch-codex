@@ -4,17 +4,26 @@
 
 This repository includes a Streamlit version of CineMatch at the root `app.py`.
 It loads the bundled processed catalog of 4,803 movies, so deployment does not
-need the raw TMDB CSV files or a TMDB API key.
+need the raw TMDB CSV files. A TMDB API key is optional and enables posters,
+current details, and search beyond the bundled catalog.
 
 1. Fork or connect this repository in Streamlit Community Cloud.
 2. Choose the `main` branch and set the main file path to `app.py`.
-3. Deploy. Streamlit installs the root `requirements.txt` automatically.
+3. In **Advanced settings → Secrets**, add your TMDB v3 API key as:
+
+   ```toml
+   TMDB_API_KEY = "your_tmdb_v3_api_key"
+   ```
+
+4. Deploy. Streamlit installs the root `requirements.txt` automatically.
 
 To run it locally, install the root requirements and run
-`streamlit run app.py` from the repository root. The Streamlit watchlist lasts
-for the browser session; the original React/FastAPI application below uses
-SQLite for persistence. The Streamlit version does not use the optional TMDB
-API integration, so it has no live posters or TMDB-only search.
+`streamlit run app.py` from the repository root. For local TMDB access, set
+`TMDB_API_KEY` in your environment or in `.streamlit/secrets.toml`. Never commit
+the key. The Streamlit watchlist lasts for the browser session; the original
+React/FastAPI application below uses SQLite for persistence. Content-based
+recommendations use the bundled catalog. TMDB-only titles use TMDB's
+recommendations; they do not contribute to the local watchlist preference model.
 
 A local movie discovery application with a React interface, FastAPI backend, Scikit-learn content based recommender, and persistent SQLite watchlist. The main goal is to search a movie, inspect its metadata, and find related titles from their descriptions, genres, keywords, cast, and director.
 

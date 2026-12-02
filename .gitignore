@@ -1,6 +1,7 @@
 frontend/node_modules/
 backend/.env
 .env
+.streamlit/secrets.toml
 frontend/dist/
 frontend/*.tsbuildinfo
 frontend/vite.config.js

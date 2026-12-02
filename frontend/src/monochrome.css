@@ -1,0 +1,90 @@
+/* A neutral frame lets the film artwork carry the color. */
+:root {
+  color-scheme: dark;
+  --bg: #080808;
+  --panel: #121212;
+  --panel2: #1c1c1c;
+  --line: #303030;
+  --muted: #aaa;
+  --accent: #f4f4f4;
+  --white: #f4f4f4;
+  color: var(--white);
+  background: var(--bg);
+}
+
+body { background: var(--bg); }
+::selection { background: #f4f4f4; color: #080808; }
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible { outline-color: #f4f4f4; }
+.skip { color: #080808; }
+.header, .footer { background: #080808; border-color: var(--line); }
+.nav { background-color: #080808; }
+.nav a { color: #aaa; }
+.brand-icon { color: #080808; border-radius: 50%; }
+.brand em { color: #fff; }
+.demo-banner { background: #202020; color: #eee; border-color: #444; }
+.btn { border-radius: 2px; }
+.btn.primary { background: #f4f4f4; border-color: #f4f4f4; color: #080808; }
+.btn.primary:hover { background: #d7d7d7; border-color: #d7d7d7; }
+.btn.secondary { color: #f4f4f4; border-color: #777; }
+.btn.secondary:hover { background: #242424; border-color: #f4f4f4; }
+.kicker, .eyebrow { color: #d0d0d0; }
+.eyebrow-line, .nav a:after { background: #f4f4f4; }
+.feature-hero { background: #101010; }
+.hero-art { width: 100%; opacity: 1; }
+.hero-art .poster { padding: 0; }
+.hero-art .poster img { object-position: center 42%; }
+.hero-fade {
+  background: linear-gradient(90deg, #080808 0%, #080808f7 28%, #080808d6 49%, #08080852 75%, #08080800 100%),
+              linear-gradient(0deg, #080808cf 0%, transparent 30%);
+}
+.hero-description { color: #d5d5d5; }
+.hero-meta, .hero-index { color: #c7c7c7; }
+.hero-meta svg { color: #f4f4f4; }
+.poster {
+  color: #fff;
+  background: radial-gradient(circle at 70% 24%, #616161, transparent 42%),
+              linear-gradient(155deg, var(--poster-color), #141414 80%);
+}
+.poster:before { background: linear-gradient(0deg, #080808df, transparent 65%); }
+.poster img { z-index: 0; opacity: 1; transition: opacity .28s ease; }
+.poster:not(.has-image) img { opacity: 0; }
+.poster.has-image:before { display: none; }
+.poster-orbit, .poster-label, .poster-title, .poster-foot { z-index: 1; }
+.card-image { background: #202020; }
+.card-image .poster { padding: 12%; }
+.score-badge { background: #f4f4f4; border: 1px solid #f4f4f4; color: #080808; }
+.bookmark { border-color: #606060; border-radius: 2px; }
+.bookmark:hover, .bookmark.is-saved { background: #343434; }
+.text-link, .back-link { color: #f4f4f4; border-color: #f4f4f4; }
+.genre-band { background: #151515; border-color: #3b3b3b; }
+.genre-ring { border-color: #696969; }
+.genre-word { color: #ddd; }
+.genre-core { background: #f4f4f4; color: #111; box-shadow: 0 0 90px #ffffff35; }
+.method-strip { border-color: var(--line); }
+.method-strip > div { border-color: var(--line); }
+.filters, .selector-panel, .process-panel { background: #151515; border-color: #383838; }
+.search-field, .select-field { background: #0c0c0c; border-color: #555; color: #ccc; }
+.select-field span { background: #151515; color: #bbb; }
+.search-field:focus-within, .select-field:focus-within { border-color: #f4f4f4; }
+.chips a { color: #e6e6e6; border-color: #676767; }
+.chips a:hover { border-color: #fff; background: #232323; }
+.about-hero, .limitations { background: #1a1a1a; }
+.stats-panel, .pipeline > div { border-color: var(--line); }
+.notice { background: #222; border-color: #777; color: #eee; }
+.skeleton-card { background: linear-gradient(100deg, #191919, #303030, #191919); background-size: 200% 100%; }
+.tmdb-credit { border-top: 1px solid var(--line); max-width: 740px; }
+.tmdb-credit h2 { font: 700 clamp(30px, 3vw, 44px)/1.15 Manrope, sans-serif; letter-spacing: -.05em; margin: 15px 0; }
+.tmdb-credit p { color: var(--muted); line-height: 1.65; }
+.tmdb-credit img { display: block; width: 170px; max-width: 100%; margin: 30px 0; }
+.footer small a { display: inline-block; margin-top: 9px; text-decoration: underline; text-underline-offset: 3px; }
+
+@media (max-width: 800px) {
+  .nav { background: #101010; border-color: #444; }
+  .hero-art { width: 80%; }
+  .hero-fade { background: linear-gradient(90deg, #080808 0%, #080808df 35%, #08080877 100%), linear-gradient(0deg, #080808 0%, transparent 36%); }
+}
+@media (max-width: 600px) {
+  .hero-art { width: 100%; height: 63%; }
+  .hero-fade { background: linear-gradient(0deg, #080808 5%, #080808f5 31%, #0808085e 72%); }
+  .tmdb-credit { padding-block: 60px; }
+}
